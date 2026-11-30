@@ -23,7 +23,6 @@
     "winston": "^3.19.0"
   },
   "devDependencies": {
-    "@biomejs/biome": "^2.6.9",
     "@types/cors": "^2.8.17",
     "@types/express": "^5.0.6",
     "@types/node": "^26.6.6",
@@ -33,6 +32,7 @@
     "typescript": "^7.0.2"
   },
   "allowScripts": {
-    "esbuild@0.28.2": true
+    "dprint": true,
+    "esbuild": true
   }
 }
