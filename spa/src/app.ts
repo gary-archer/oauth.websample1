@@ -18,7 +18,7 @@ class App {
 
     // Views
     private router!: Router;
-    private layoutView! : LayoutView;
+    private layoutView!: LayoutView;
     private titleView!: TitleView;
     private headerButtonsView!: HeaderButtonsView;
     private errorView!: ErrorView;
@@ -44,8 +44,8 @@ class App {
         try {
 
             // Start listening for hash changes
-            window.onhashchange = this.onHashChange;
-            window.onresize = this.onResize;
+            window.addEventListener('hashchange', this.onHashChange);
+            window.addEventListener('resize', this.onResize);
 
             // Do the initial render
             this.initialRender();
