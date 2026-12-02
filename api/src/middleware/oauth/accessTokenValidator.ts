@@ -1,6 +1,6 @@
-import {Request} from 'express';
-import {JWTVerifyOptions, jwtVerify} from 'jose';
-import {OAuthConfiguration} from '../../configuration/oauthConfiguration.js';
+import type {Request} from 'express';
+import {type JWTVerifyOptions, jwtVerify} from 'jose';
+import type {OAuthConfiguration} from '../../configuration/oauthConfiguration.js';
 import {ClaimsPrincipal} from '../claims/claimsPrincipal.js';
 import {ErrorFactory} from '../errors/errorFactory.js';
 import {JwksRetriever} from './jwksRetriever.js';

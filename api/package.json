@@ -10,7 +10,6 @@
   },
   "scripts": {
     "lint": "oxlint src && dprint check **/*.ts",
-    "format": "prettier --check src/**/*.ts",
     "start": "tsx watch src/host/app.ts",
     "buildRelease": "tsc --sourceMap false"
   },

@@ -1,6 +1,6 @@
-import {NextFunction, Request, Response} from 'express';
+import type {NextFunction, Request, Response} from 'express';
 import onHeaders from 'on-headers';
-import {Configuration} from '../../configuration/configuration.js';
+import type {Configuration} from '../../configuration/configuration.js';
 import {ClientError} from '../../middleware/errors/clientError.js';
 import {ErrorCodes} from '../../middleware/errors/errorCodes.js';
 import {ErrorFactory} from '../../middleware/errors/errorFactory.js';

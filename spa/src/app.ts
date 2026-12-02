@@ -1,6 +1,6 @@
 import './app.css';
 import {ApiClient} from './api/client/apiClient';
-import {Configuration} from './configuration/configuration';
+import type {Configuration} from './configuration/configuration';
 import {ConfigurationLoader} from './configuration/configurationLoader';
 import {OAuthClient} from './oauth/oauthClient';
 import {CurrentLocation} from './utilities/currentLocation';

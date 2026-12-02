@@ -1,8 +1,8 @@
 import {ClaimsPrincipal} from '../../middleware/claims/claimsPrincipal.js';
 import {ClientError} from '../../middleware/errors/clientError.js';
 import {ErrorCodes} from '../../middleware/errors/errorCodes.js';
-import {Company} from '../entities/company.js';
-import {CompanyTransactions} from '../entities/companyTransactions.js';
+import type {Company} from '../entities/company.js';
+import type {CompanyTransactions} from '../entities/companyTransactions.js';
 import {CompanyRepository} from '../repositories/companyRepository.js';
 
 /*
