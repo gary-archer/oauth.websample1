@@ -43,7 +43,7 @@ class App {
 
         try {
 
-            // Once the app is initialized, support live reload during development
+            // Support live reload during development
             if (IS_DEBUG) {
                 await import('./livereload');
             }
