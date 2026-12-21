@@ -26,7 +26,6 @@ export function buildCss(isDevelopment: boolean): Plugin {
                 }
 
                 const result = await postcss(plugins).process(code, { from: id });
-
                 for (const message of result.messages) {
 
                     if (message.type === 'dependency' && message.file) {

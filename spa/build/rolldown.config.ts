@@ -52,15 +52,15 @@ const options: RolldownOptions = {
 
     plugins: [
 
+        // Build CSS, and minimize it for production builds
+        buildCss(isDevelopment),
+
         // Copy these static files to the output folder when a build completes
         copyFiles(outputFolder, [
             'favicon.ico',
             'index.html',
             'spa.config.json',
         ]),
-
-        // Build CSS, and minimize it for production builds
-        buildCss(isDevelopment),
 
         // Implement live reloading
         ...(isDevelopment ? [notifyBrowser()] : []),
