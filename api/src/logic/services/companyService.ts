@@ -11,6 +11,8 @@ import {CompanyRepository} from '../repositories/companyRepository.js';
 export class CompanyService {
 
     private readonly repository: CompanyRepository;
+
+    // eslint-disable-next-line no-unused-private-class-members
     private readonly claims: ClaimsPrincipal;
 
     public constructor(repository: CompanyRepository, claims: ClaimsPrincipal) {
