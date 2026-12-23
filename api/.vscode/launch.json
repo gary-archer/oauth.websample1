@@ -5,9 +5,10 @@
             "type": "node",
             "request": "launch",
             "name": "Launch API",
-            "runtimeArgs": ["--import", "tsx"],
-            "args": ["src/host/startup/app.ts"],
-            "outputCapture": "std",
+            "runtimeExecutable": "tsx",
+            "program": "${workspaceFolder}/src/host/app.ts",
+            "cwd": "${workspaceFolder}",
+            "console": "integratedTerminal",
             "skipFiles": [
                 "<node_internals>/**"
             ]
