@@ -1,5 +1,4 @@
 import type {NextFunction, Request, Response} from 'express';
-import onHeaders from 'on-headers';
 import type {Configuration} from '../../configuration/configuration.js';
 import {ClientError} from '../../middleware/errors/clientError.js';
 import {ErrorCodes} from '../../middleware/errors/errorCodes.js';
@@ -77,18 +76,6 @@ export class ApiController {
 
         const result = await service.getCompanyTransactions(id);
         ResponseWriter.writeSuccessResponse(response, 200, result);
-    }
-
-    /*
-     * Remove the ETag header from API responses
-     */
-    public onWriteHeaders(
-        request: Request,
-        response: Response,
-        next: NextFunction): void {
-
-        onHeaders(response, () => response.removeHeader('ETag'));
-        next();
     }
 
     /*
