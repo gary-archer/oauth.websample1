@@ -31,15 +31,12 @@ export class AccessTokenValidator {
                 throw ErrorFactory.fromMissingTokenError();
             }
 
-            // Perform the JWT validation according to best practices
+            // Verify the expected algorithm, issuer and audience
             const options = {
                 algorithms: [this.configuration.algorithm],
                 issuer: this.configuration.issuer,
+                audience: this.configuration.audience,
             } as JWTVerifyOptions;
-
-            if (this.configuration.audience) {
-                options.audience = this.configuration.audience;
-            }
 
             const result = await jwtVerify(accessToken, this.jwksRetriever.getRemoteJWKSet(), options);
 

@@ -1,4 +1,4 @@
-import {UserManager, WebStorageStateStore} from 'oidc-client-ts';
+import {UserManager, WebStorageStateStore, type UserManagerSettings} from 'oidc-client-ts';
 import type {UserInfo} from '../api/entities/userInfo';
 import type {OAuthConfiguration} from '../configuration/oauthConfiguration';
 import {ErrorCodes} from '../errors/errorCodes';
@@ -14,12 +14,13 @@ export class OAuthClient {
     public constructor(config: OAuthConfiguration) {
 
         // Create OIDC settings from our application configuration
-        const settings = {
+        const settings: UserManagerSettings = {
 
             // Base client settings
             authority: config.authority,
             client_id: config.clientId,
             redirect_uri: config.redirectUri,
+            resource: config.resource,
             scope: config.scope,
 
             // Use the Authorization Code Flow (PKCE)

@@ -63,7 +63,7 @@ server.listen(port, () => {
 function setSecurityHeaders(_request: Request, response: Response, next: NextFunction): any {
 
     const trustedHosts = [
-        'https://api.authsamples-dev.com:446',
+        'https://api.authsamples-dev.com:444',
         'https://cognito-idp.eu-west-2.amazonaws.com',
         'https://login.authsamples.com',
     ];
