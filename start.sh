@@ -33,6 +33,14 @@ if [ $? -ne 0 ]; then
 fi
 
 #
+# Run the gateway first
+#
+./gateway/start.sh
+if [ $? -ne 0 ]; then
+  exit 1
+fi
+
+#
 # Run the SPA and API
 #
 if [ "$PLATFORM" == 'MACOS' ]; then

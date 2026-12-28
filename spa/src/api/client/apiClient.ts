@@ -84,6 +84,7 @@ export class ApiClient {
 
         try {
 
+            console.log(`*** SENDING: ${accessToken}`);
             const headers: HeadersInit = {
                 'accept': 'application/json',
                 'authorization': `Bearer ${accessToken}`,
