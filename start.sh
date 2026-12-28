@@ -33,7 +33,7 @@ if [ $? -ne 0 ]; then
 fi
 
 #
-# Run the gateway first
+# Run the API gateway first, which enables HTTPS API URLs that the SPA calls
 #
 ./gateway/start.sh
 if [ $? -ne 0 ]; then
