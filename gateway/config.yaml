@@ -1,0 +1,8 @@
+apisix:
+  node_listen:
+    - port: 8000
+
+deployment:
+  role: data_plane
+  role_data_plane:
+    config_provider: yaml

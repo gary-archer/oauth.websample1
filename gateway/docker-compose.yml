@@ -1,0 +1,11 @@
+services:
+  apigateway:
+    image: apache/apisix:3.21.0-debian
+    hostname: apigateway
+    extra_hosts:
+      - host.docker.internal:host-gateway
+    volumes:
+      - ./config.yaml:/usr/local/apisix/conf/config.yaml
+      - ./apiroutes.yaml:/usr/local/apisix/conf/apisix.yaml
+    ports:
+      - 444:8000

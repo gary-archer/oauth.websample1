@@ -1,0 +1,11 @@
+routes:
+  - id: api-route
+    hosts:
+      - api.authsamples-dev.com
+    uri: /*
+    upstream:
+      type: roundrobin
+      nodes:
+        host.docker.internal:8000: 1
+
+#END
