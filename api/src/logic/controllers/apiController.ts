@@ -17,10 +17,12 @@ import {CompanyService} from '../services/companyService.js';
  */
 export class ApiController {
 
+    private readonly configuration: Configuration;
     private readonly accessTokenValidator: AccessTokenValidator;
 
     public constructor(configuration: Configuration) {
 
+        this.configuration = configuration;
         const httpProxy = new HttpProxy(configuration);
         const jwksRetriever = new JwksRetriever(configuration.oauth, httpProxy);
         this.accessTokenValidator = new AccessTokenValidator(configuration.oauth, jwksRetriever);
@@ -85,7 +87,7 @@ export class ApiController {
 
         const clientError = ErrorFactory.fromRequestNotFound();
         ExceptionHandler.handleError(clientError, response);
-        ResponseWriter.writeErrorResponse(response, clientError);
+        ResponseWriter.writeErrorResponse(response, clientError, this.configuration.oauth.scope);
     }
 
     /*
@@ -98,7 +100,7 @@ export class ApiController {
         _next: NextFunction): void {
 
         const clientError = ExceptionHandler.handleError(unhandledException, response);
-        ResponseWriter.writeErrorResponse(response, clientError);
+        ResponseWriter.writeErrorResponse(response, clientError, this.configuration.oauth.scope);
     }
 
     /*
