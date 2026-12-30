@@ -79,7 +79,7 @@ export class AccessTokenValidator {
     }
 
     /*
-     * Sanity checks when receiving claims to avoid failing later with a cryptic error
+     * Read a claim safely
      */
     private getClaim(claim: any, name: string): string {
 
@@ -87,6 +87,6 @@ export class AccessTokenValidator {
             throw ErrorFactory.fromMissingClaim(name);
         }
 
-        return claim;
+        return claim as string || '';
     }
 }
