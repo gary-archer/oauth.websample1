@@ -9,6 +9,9 @@ export class ErrorCodes {
     // An API request did not have a valid access token
     public static readonly invalidToken = 'invalid_token';
 
+    // An API request's access token did not have the required scope
+    public static readonly insufficientScope = 'insufficient_scope';
+
     // A generic server error with no error translation
     public static readonly serverError = 'server_error';
 

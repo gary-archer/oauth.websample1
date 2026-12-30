@@ -40,10 +40,15 @@ export class AccessTokenValidator {
 
             const result = await jwtVerify(accessToken, this.jwksRetriever.getRemoteJWKSet(), options);
 
+            // The sample API requires the same scope for all endpoints, and it is enforced here
+            const scopes = this.getClaim(result.payload.scope, 'scope').split(' ');
+            if (!scopes.includes(this.configuration.scope)) {
+                throw ErrorFactory.fromInsufficientScopeError();
+            }
+
             // Read claims into a claims principal object
-            const userId = this.getClaim(result.payload.sub, 'sub');
-            const scope = this.getClaim(result.payload['scope'], 'scope');
-            return new ClaimsPrincipal(userId, scope.split(' '));
+            const subject = this.getClaim(result.payload.sub, 'sub');
+            return new ClaimsPrincipal(subject);
 
         } catch (e: any) {
 

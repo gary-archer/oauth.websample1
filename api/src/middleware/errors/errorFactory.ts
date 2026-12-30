@@ -67,7 +67,7 @@ export class ErrorFactory {
     }
 
     /*
-     * Token validation errors result in a 401 response due to the client not sending a valid token
+     * Token validation errors result in a 401 response
      */
     public static fromMissingTokenError(): ClientError {
 
@@ -77,10 +77,21 @@ export class ErrorFactory {
             'Missing, invalid or expired access token');
 
         clientError.setLogContext({
-            description: 'No bearer token was supplied in the Authorization header'
+            description: 'No bearer token was supplied in the HTTP Authorization header',
         });
 
         return clientError;
+    }
+
+    /*
+     * Insufficient scope errors result in a 403 response
+     */
+    public static fromInsufficientScopeError(): ClientError {
+
+        return new ClientError(
+            403,
+            ErrorCodes.insufficientScope,
+            'The token does not contain sufficient scope for this API');
     }
 
     /*
@@ -99,8 +110,9 @@ export class ErrorFactory {
         const details = {} as any;
         if (exception.code) {
             details.code = exception.code;
-            details.description = this.getExceptionDetails(exception);
         }
+
+        details.description = this.getExceptionDetails(exception);
 
         const clientError = new ClientError(
             401,
