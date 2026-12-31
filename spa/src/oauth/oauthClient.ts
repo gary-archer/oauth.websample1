@@ -20,7 +20,6 @@ export class OAuthClient {
             authority: config.authority,
             client_id: config.clientId,
             redirect_uri: config.redirectUri,
-            resource: config.resource,
             scope: config.scope,
 
             // Use the Authorization Code Flow (PKCE)
@@ -38,8 +37,16 @@ export class OAuthClient {
             // Disable these features which we are not using in this sample
             automaticSilentRenew: false,
             monitorSession: false,
-
         };
+
+        // Some authorization servers require the resource parameter to get the right access token audience
+        if (config.resource) {
+
+            settings.resource = config.resource;
+            settings.extraTokenParams = {
+                resource: config.resource,
+            };
+        }
 
         // Create the user manager
         this.userManager = new UserManager(settings);
