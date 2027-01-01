@@ -108,6 +108,7 @@ export class ApiController {
      */
     private setupCallbacks(): void {
         this.authorizationHandler = this.authorizationHandler.bind(this);
+        this.onException = this.onException.bind(this);
         this.getCompanyList = this.getCompanyList.bind(this);
         this.getCompanyTransactions = this.getCompanyTransactions.bind(this);
     }

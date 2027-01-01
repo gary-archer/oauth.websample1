@@ -27,7 +27,12 @@ if [ $? -ne 0 ]; then
 fi
 
 #
-# On Linux ensure that you have first granted Node.js permissions to listen on port 80:
+# Make sure the API trusts the HTTP JWKS URI
+#
+export NODE_EXTRA_CA_CERTS='../certs/authsamples-dev.ca.crt'
+
+#
+# Start the API
 #
 npm start
 if [ $? -ne 0 ]; then

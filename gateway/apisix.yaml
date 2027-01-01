@@ -29,6 +29,7 @@ routes:
         allow_origins: "https://www.authsamples-dev.com"
         allow_methods: "HEAD,GET,POST,PUT,PATCH,DELETE"
         allow_headers: "content-type,authorization"
+        expose_headers: "www-authenticate"
         max_age: 86400
 
 #END
