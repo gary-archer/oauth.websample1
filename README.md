@@ -77,11 +77,11 @@ The SPA then calls the API via the API gateway and sends OAuth access tokens dur
 
 ## Programming Languages
 
-- The SPA uses vanilla TypeScript.
+- The SPA and its views use vanilla TypeScript.
 - The API uses Node.js and TypeScript.
 
 ## Further Information
 
 - The [Initial SPA](https://github.com/gary-archer/oauth.blog/tree/master/public/posts/basicspa-overview.mdx) post explains the getting connected behaviors.
 - The [Updated SPA](https://github.com/gary-archer/oauth.websample2) code sample shows how to add traditional SPA session management.
-- The [Final SPA](https://github.com/gary-archer/oauth.websample.final) code sample shows how to security harden the SPA.
+- The [Final React SPA](https://github.com/gary-archer/oauth.websample.final) code sample shows how to security harden the SPA.
