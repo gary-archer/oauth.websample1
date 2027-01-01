@@ -75,14 +75,9 @@ The SPA then calls the API via the API gateway and sends OAuth access tokens dur
 - User: `guestuser@example.com`
 - Password: `GuestPassword1`
 
-## Further Information
-
-* See the [Sample 1 Overview](https://github.com/gary-archer/oauth.blog/tree/master/public/posts/basicspa-overview.mdx) for a summary of behaviour.
-* See the [Sample 1 Details](https://github.com/gary-archer/oauth.blog/tree/master/public/posts/basicspa-execution.mdx) for further details on running the code.
-
 ## Programming Languages
 
-* The SPA and its views use plain TypeScript code.
+* The SPA and its views use vanilla TypeScript.
 * The API uses Node.js and TypeScript.
 
 ## Limitations
@@ -90,3 +85,8 @@ The SPA then calls the API via the API gateway and sends OAuth access tokens dur
 - The SPA uses tokens in the browser, which is against 2021 security best practices.
 - The SPA session management is not yet complete.
 - The [Updated SPA Code Sample](https://github.com/gary-archer/oauth.websample2) progresses the SPA.
+
+## Further Information
+
+* See the [Sample 1 Overview](https://github.com/gary-archer/oauth.blog/tree/master/public/posts/basicspa-overview.mdx) for a summary of behaviour.
+* See the [Sample 1 Details](https://github.com/gary-archer/oauth.blog/tree/master/public/posts/basicspa-execution.mdx) for further details on running the code.
