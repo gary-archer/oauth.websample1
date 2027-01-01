@@ -85,14 +85,6 @@ The SPA then calls the API via the API gateway and sends OAuth access tokens dur
 * The SPA and its views use plain TypeScript code.
 * The API uses Node.js and TypeScript.
 
-## Infrastructure
-
-* Express is used as the HTTP server for the secured API and to serve the SPA's static content.
-* Apache APISIX exposes the API at an HTTPS URL during development.
-* The SPA uses the [oidc-client-ts](https://github.com/authts/oidc-client-ts) library to implement OAuth and OpenID Connect.
-* The API uses the [jose](https://github.com/panva/jose) library to validate JWT access tokens.
-* AWS Cognito is the default authorization server for the SPA and API.
-
 ## Limitations
 
 - The SPA uses tokens in the browser, which is against 2021 security best practices.
