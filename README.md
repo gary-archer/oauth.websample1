@@ -77,7 +77,7 @@ The SPA then calls the API via the API gateway and sends OAuth access tokens dur
 
 ## Programming Languages
 
-* The SPA and its views use vanilla TypeScript.
+* The SPA uses vanilla TypeScript.
 * The API uses Node.js and TypeScript.
 
 ## Limitations
