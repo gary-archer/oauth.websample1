@@ -75,6 +75,14 @@ The SPA then calls the API via the API gateway and sends OAuth access tokens dur
 - User: `guestuser@example.com`
 - Password: `GuestPassword1`
 
+### Free Resources
+
+Run the following script to free resources after testing:
+
+```bash
+./teardown.sh
+```
+
 ## Programming Languages
 
 - The SPA and its views use vanilla TypeScript.
