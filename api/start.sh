@@ -27,11 +27,6 @@ if [ $? -ne 0 ]; then
 fi
 
 #
-# Make sure the API trusts the HTTP JWKS URI
-#
-export NODE_EXTRA_CA_CERTS='../certs/authsamples-dev.ca.crt'
-
-#
 # Start the API
 #
 npm start
